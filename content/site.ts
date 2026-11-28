@@ -35,8 +35,9 @@ export const site = {
   education: "B.Tech CSE (Cyber Security) '30 · Central University of Jammu",
   email: "mildfriend3@gmail.com",
   github: "https://github.com/mildfriend3-blip",
-  // Drop your own portrait in public/ and change this path to swap the hero image.
-  avatar: `${basePath}/avatar.png`,
+  // Hero portrait (square works best) and the full-bleed backdrop behind it.
+  avatar: `${basePath}/portrait.jpg`,
+  backdrop: `${basePath}/backdrop.jpg`,
 
   about: {
     heading: "whoami",

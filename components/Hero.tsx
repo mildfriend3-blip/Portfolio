@@ -4,23 +4,20 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hero__photo" src={site.avatar} alt="" aria-hidden="true" />
+      <img className="hero__backdrop" src={site.backdrop} alt="" aria-hidden="true" />
       <div className="hero__veil" aria-hidden="true" />
       <div className="hero__glow hero__glow--violet" aria-hidden="true" />
       <div className="hero__glow hero__glow--amber" aria-hidden="true" />
 
       <div className="hero__inner">
-        <div className="hero__portrait">
-          <span className="hero__ring hero__ring--outer" aria-hidden="true" />
-          <span className="hero__ring hero__ring--inner" aria-hidden="true" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="hero__avatar"
-            src={site.avatar}
-            alt={`${site.name} avatar`}
-            width={288}
-            height={288}
-          />
+        <div className="hero__stage">
+          <span className="hero__halo" aria-hidden="true" />
+          <span className="hero__halo hero__halo--2" aria-hidden="true" />
+          <span className="hero__ringdash" aria-hidden="true" />
+          <div className="hero__disc">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={site.avatar} alt={site.name} width={880} height={880} />
+          </div>
         </div>
 
         <p className="hero__eyebrow">{site.tagline}</p>

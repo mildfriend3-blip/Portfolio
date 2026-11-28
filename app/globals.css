@@ -129,55 +129,52 @@ p {
   overflow: hidden;
   isolation: isolate;
   text-align: center;
-  padding: 120px 24px 140px;
+  padding: 88px 24px 96px;
 }
 
-.hero__photo {
+.hero__backdrop {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 150%;
-  height: 150%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  filter: blur(12px) saturate(1.4) contrast(1.05);
-  opacity: 0.42;
+  object-position: 50% 38%;
+  transform: scale(1.08);
+  filter: blur(4px) saturate(0.85) brightness(0.42);
   z-index: -3;
-  -webkit-mask-image: radial-gradient(58% 52% at 50% 42%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(58% 52% at 50% 42%, #000 0%, transparent 78%);
 }
 
 .hero__veil {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: radial-gradient(52% 44% at 18% 8%, rgba(168, 85, 247, 0.4), transparent 70%),
-    radial-gradient(50% 42% at 86% 88%, rgba(246, 168, 40, 0.3), transparent 72%),
-    linear-gradient(180deg, rgba(8, 5, 13, 0.35) 0%, rgba(8, 5, 13, 0.78) 55%, var(--bg) 100%);
+  background: radial-gradient(48% 40% at 16% 6%, rgba(124, 58, 237, 0.42), transparent 70%),
+    radial-gradient(46% 38% at 88% 92%, rgba(246, 168, 40, 0.26), transparent 72%),
+    linear-gradient(180deg, rgba(8, 5, 13, 0.5) 0%, rgba(8, 5, 13, 0.6) 42%, rgba(8, 5, 13, 0.92) 82%, var(--bg) 100%);
 }
 
 .hero__glow {
   position: absolute;
   z-index: -1;
-  width: 520px;
-  height: 520px;
+  width: 560px;
+  height: 560px;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.35;
+  filter: blur(130px);
+  opacity: 0.32;
   pointer-events: none;
 }
 
 .hero__glow--violet {
-  top: -120px;
-  left: -80px;
+  top: -160px;
+  left: -120px;
   background: #7c3aed;
 }
 
 .hero__glow--amber {
-  bottom: -160px;
-  right: -100px;
+  bottom: -200px;
+  right: -140px;
   background: #f6a828;
-  opacity: 0.22;
+  opacity: 0.2;
 }
 
 .hero__inner {
@@ -185,96 +182,117 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
-.hero__portrait {
+/* the revolving portrait */
+.hero__stage {
   position: relative;
-  width: clamp(170px, 38vw, 288px);
+  width: min(400px, 58vw, 40vh);
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 26px;
 }
 
-.hero__portrait::before {
-  content: "";
-  position: absolute;
-  inset: -58px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(176, 107, 255, 0.4) 55deg,
-    transparent 120deg,
-    rgba(246, 168, 40, 0.3) 220deg,
-    transparent 300deg
-  );
-  filter: blur(24px);
-  animation: spin 20s linear infinite;
-  z-index: 0;
-}
-
-.hero__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow: inset 0 0 46px rgba(8, 5, 13, 0.55), inset 0 -18px 40px rgba(8, 5, 13, 0.4);
-}
-
-.hero__avatar {
+.hero__disc {
   position: relative;
   z-index: 2;
-  filter: saturate(1.05) brightness(0.94);
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(216, 180, 254, 0.5);
-  box-shadow: 0 0 0 8px rgba(176, 107, 255, 0.07), 0 0 90px rgba(124, 58, 237, 0.5),
-    0 30px 70px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(216, 180, 254, 0.4), 0 0 80px rgba(124, 58, 237, 0.45),
+    0 40px 90px rgba(0, 0, 0, 0.55);
 }
 
-.hero__ring {
+.hero__disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 34%;
+  transform: scale(1.04);
+}
+
+.hero__disc::after {
+  content: "";
   position: absolute;
+  inset: 0;
   border-radius: 50%;
   pointer-events: none;
+  background: linear-gradient(105deg, rgba(124, 58, 237, 0.22), transparent 46%, rgba(246, 168, 40, 0.18));
+  box-shadow: inset 0 0 70px rgba(8, 5, 13, 0.6), inset 0 -30px 60px rgba(8, 5, 13, 0.5);
 }
 
-.hero__ring--inner {
-  inset: -14px;
-  border: 1px dashed rgba(216, 180, 254, 0.42);
-  animation: spin 26s linear infinite;
+/* rotating light arc behind the portrait */
+.hero__halo {
+  position: absolute;
+  inset: -13%;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    rgba(255, 196, 107, 0) 18deg,
+    rgba(255, 196, 107, 0.85) 68deg,
+    rgba(255, 255, 255, 0.95) 104deg,
+    rgba(176, 107, 255, 0.7) 150deg,
+    transparent 200deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 0 85%, #000 86% 100%);
+  mask: radial-gradient(closest-side, transparent 0 85%, #000 86% 100%);
+  filter: blur(3px) drop-shadow(0 0 16px rgba(246, 168, 40, 0.55));
+  animation: spin 13s linear infinite;
 }
 
-.hero__ring--outer {
-  inset: -36px;
-  border: 1px solid rgba(246, 168, 40, 0.22);
-  animation: spin 46s linear infinite reverse;
+.hero__halo--2 {
+  inset: -26%;
+  opacity: 0.55;
+  background: conic-gradient(
+    from 40deg,
+    transparent 0deg,
+    rgba(176, 107, 255, 0.75) 70deg,
+    rgba(124, 58, 237, 0.15) 140deg,
+    transparent 220deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 0 90%, #000 91% 100%);
+  mask: radial-gradient(closest-side, transparent 0 90%, #000 91% 100%);
+  filter: blur(5px) drop-shadow(0 0 22px rgba(176, 107, 255, 0.5));
+  animation: spin 26s linear infinite reverse;
 }
 
-.hero__ring--outer::before,
-.hero__ring--outer::after {
+.hero__ringdash {
+  position: absolute;
+  inset: -7%;
+  z-index: 3;
+  border-radius: 50%;
+  border: 1px dashed rgba(216, 180, 254, 0.32);
+  pointer-events: none;
+  animation: spin 42s linear infinite reverse;
+}
+
+.hero__ringdash::before,
+.hero__ringdash::after {
   content: "";
   position: absolute;
   top: -4px;
   left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
   border-radius: 50%;
   background: var(--amber);
-  box-shadow: 0 0 14px rgba(246, 168, 40, 0.9);
+  box-shadow: 0 0 16px rgba(246, 168, 40, 0.95);
 }
 
-.hero__ring--outer::after {
+.hero__ringdash::after {
   top: auto;
   bottom: -4px;
   background: var(--violet);
-  box-shadow: 0 0 14px rgba(176, 107, 255, 0.9);
+  box-shadow: 0 0 16px rgba(176, 107, 255, 0.95);
 }
 
 @keyframes spin {
@@ -291,7 +309,7 @@ p {
 }
 
 .hero__name {
-  font-size: clamp(2.5rem, 8.6vw, 6rem);
+  font-size: clamp(2.3rem, 7.6vw, 5.4rem);
   font-weight: 700;
 }
 
@@ -301,7 +319,7 @@ p {
 
 .hero__role {
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(1rem, 2.6vw, 1.5rem);
+  font-size: clamp(0.95rem, 2.4vw, 1.4rem);
   font-weight: 500;
   background: linear-gradient(96deg, var(--violet-soft), var(--amber-soft));
   -webkit-background-clip: text;
@@ -324,6 +342,7 @@ p {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(18, 12, 28, 0.6);
+  backdrop-filter: blur(6px);
 }
 
 .hero__cta {
@@ -331,7 +350,7 @@ p {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .btn {
@@ -354,7 +373,8 @@ p {
 .btn--ghost {
   border: 1px solid rgba(246, 168, 40, 0.45);
   color: var(--amber-soft);
-  background: rgba(246, 168, 40, 0.06);
+  background: rgba(246, 168, 40, 0.08);
+  backdrop-filter: blur(6px);
 }
 
 .btn:hover {
@@ -363,7 +383,7 @@ p {
 
 .hero__scroll {
   position: absolute;
-  bottom: 26px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   font-size: 0.7rem;
@@ -379,7 +399,7 @@ p {
 .hero__scroll::after {
   content: "";
   width: 1px;
-  height: 34px;
+  height: 30px;
   background: linear-gradient(180deg, rgba(246, 168, 40, 0.9), transparent);
 }
 
@@ -782,8 +802,8 @@ p {
     display: none;
   }
 
-  .hero__portrait {
-    margin-bottom: 22px;
+  .hero__stage {
+    margin-bottom: 20px;
   }
 
   .about {
@@ -837,9 +857,9 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__portrait::before,
-  .hero__ring--inner,
-  .hero__ring--outer {
+  .hero__halo,
+  .hero__halo--2,
+  .hero__ringdash {
     animation: none;
   }
 
