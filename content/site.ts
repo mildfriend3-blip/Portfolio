@@ -23,6 +23,9 @@ export type Project = {
   live?: string;
 };
 
+// Set at build time for GitHub Pages project sites (e.g. "/Portfolio").
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const site = {
   name: "Lokesh Nilesh Bhavsar",
   alias: "mildfriend",
@@ -33,7 +36,7 @@ export const site = {
   email: "mildfriend3@gmail.com",
   github: "https://github.com/mildfriend3-blip",
   // Drop your own portrait in public/ and change this path to swap the hero image.
-  avatar: "/avatar.png",
+  avatar: `${basePath}/avatar.png`,
 
   about: {
     heading: "whoami",

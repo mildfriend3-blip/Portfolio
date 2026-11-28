@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/Portfolio next build"
   },
   "dependencies": {
     "next": "^15.0.0",

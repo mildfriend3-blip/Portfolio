@@ -29,28 +29,30 @@ Things worth doing first:
 4. **Stats** — `17 Public Repositories` and the other numbers are static. Update them when they change.
 5. **Build stamp** — the small `v1.0 · 2026-11-28` line in the footer. Bump it whenever you change the site.
 
-## Deploy to Vercel
+## Deploy
 
-**Option A — dashboard (recommended)**
+The site is configured for static export (`output: "export"`), so it runs on GitHub Pages, Vercel, Netlify or any static host.
 
-1. Create a new GitHub repo, push this folder:
-   ```bash
-   git init && git add . && git commit -m "portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<you>/<repo>.git
-   git push -u origin main
-   ```
-2. Go to vercel.com → **Add New → Project** → import that repo.
-3. Framework is detected as Next.js. Leave the defaults, click **Deploy**.
-4. You get `<project>.vercel.app`. Add a custom domain later under Settings → Domains.
+### GitHub Pages
 
-**Option B — CLI**
+Two URL options — pick one:
 
-```bash
-npm i -g vercel
-vercel          # preview deploy
-vercel --prod   # production
-```
+**A. Clean root URL — `https://mildfriend3-blip.github.io`**
+
+1. Create an empty **public** repo named exactly `mildfriend3-blip.github.io`.
+2. Push this project to it (`git push -u origin main`). The included workflow `.github/workflows/deploy.yml` builds and publishes on every push.
+3. Repo **Settings → Pages → Source: GitHub Actions**.
+
+**B. Project URL — `https://mildfriend3-blip.github.io/Portfolio`**
+
+1. Push to the repo (e.g. `Portfolio`) and enable **Settings → Pages → Source: GitHub Actions**.
+2. In `.github/workflows/deploy.yml`, set the build step to `NEXT_PUBLIC_BASE_PATH=/Portfolio npm run build` (or run `npm run build:pages` locally and publish the `out/` folder to a `gh-pages` branch).
+
+Without `NEXT_PUBLIC_BASE_PATH` the build assumes it is served from the domain root.
+
+### Vercel
+
+Import the repo at vercel.com → **Add New → Project**. Next.js is detected; click Deploy. Or `npx vercel --prod`.
 
 ## Structure
 

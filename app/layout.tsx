@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description: `${site.role}. ${site.tagline}`,
-    images: [site.avatar],
+    images: [`https://mildfriend3-blip.github.io${site.avatar}`],
     type: "website",
   },
 };
